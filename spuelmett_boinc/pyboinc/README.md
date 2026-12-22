@@ -3,7 +3,7 @@
 [![Coverage Status](https://coveralls.io/repos/github/nielstron/pyboinc/badge.svg?branch=dev)](https://coveralls.io/github/nielstron/pyboinc?branch=dev)
 
 A very basic package to connect to a [BOINC](https://boinc.berkeley.edu/) client in a pythonic way using asyncio
-based on the [BOINC GUI RPC Protocol](https://boinc.berkeley.edu/trac/wiki/GuiRpcProtocol).
+based on the [BOINC GUI RPC Protocol](https://github.com/BOINC/boinc/wiki/GuiRpcProtocol).
 The Interface is primarily meant for controlling a BOINC Client and hence does not support all features of the protocol.
 
 ## Usage
