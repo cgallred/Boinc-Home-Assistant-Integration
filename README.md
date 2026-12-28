@@ -87,6 +87,11 @@ If you would not like to rely on the automatic check of checkpoints (every 60 se
 
 # Example configurations
 
+Newly registered BOINC sensors use entity IDs such as `sensor.boinc_k2so_total_task`
+by default. Existing sensors keep their entity IDs after updating. If your running
+tasks sensor still uses `sensor.spuelmett_boinc_<hostname>_running_task`, use that
+ID in the switch example below.
+
 ## Automation
 An example automation that starts BOINC if the energy consumption from grid is under -10 watts for 5 minutes. 
 ```yaml
@@ -123,8 +128,8 @@ switch:
       boinc:
         friendly_name: "Boinc start/soft stop"
         unique_id: "boinc"
-        value_template: "{{is_state('binary_sensor.<hostname>', 'on') and has_value('sensor.spuelmett_boinc_<hostname>_running_task') and (states('sensor.spuelmett_boinc_<hostname>_running_task')|float)>0 }}"
-        availability_template: "{{is_state('binary_sensor.<hostname>', 'on') and has_value('sensor.spuelmett_boinc_<hostname>_running_task')}}"
+        value_template: "{{is_state('binary_sensor.<hostname>', 'on') and has_value('sensor.boinc_<hostname>_running_task') and (states('sensor.boinc_<hostname>_running_task')|float)>0 }}"
+        availability_template: "{{is_state('binary_sensor.<hostname>', 'on') and has_value('sensor.boinc_<hostname>_running_task')}}"
         turn_on:
           service: spuelmett_boinc.start_boinc_<hostname>
         turn_off:

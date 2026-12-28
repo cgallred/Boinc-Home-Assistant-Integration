@@ -133,6 +133,10 @@ class BoincSensor(CoordinatorEntity[BoincCoordinator], SensorEntity):
             self._attr_translation_placeholders = {"client": client_name}
 
     @property
+    def suggested_object_id(self) -> str:
+        return f"boinc_{self.unique_id}"
+
+    @property
     def available(self) -> bool:
         if self.entity_description.state_by_code is None:
             return True

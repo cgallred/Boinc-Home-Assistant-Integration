@@ -55,6 +55,16 @@ class TaskStatusTest(IsolatedAsyncioTestCase):
     def set_status_reply(self, fields):
         self.rpc._request.return_value = fromstring(f"<cc_status>{fields}</cc_status>")
 
+    def test_suggested_object_ids_preserve_unique_ids(self):
+        for key, unique_id, suggested_object_id in (
+            (TOTAL_TASK_COUNT, "Test_total_task", "boinc_Test_total_task"),
+            (GPU_MODE, "Test_gpu_mode", "boinc_Test_gpu_mode"),
+        ):
+            with self.subTest(key=key):
+                sensor = self.sensors[key]
+                self.assertEqual(sensor.unique_id, unique_id)
+                self.assertEqual(sensor.suggested_object_id, suggested_object_id)
+
     async def test_auto_and_suspension_are_reported_separately(self):
         await self.coordinator.async_refresh()
 
