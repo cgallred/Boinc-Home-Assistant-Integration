@@ -1,0 +1,52 @@
+{
+  "assignment_cast_snapshots": {
+    "cli-cast-r2-2026-12-28T06:06:07.839Z": {
+      "created_at": "2026-12-28T06:06:07.839Z",
+      "agents": [
+        "lead"
+      ],
+      "universe": "cli-cast"
+    },
+    "cli-cast-r3-2026-12-28T06:06:08.105Z": {
+      "created_at": "2026-12-28T06:06:08.105Z",
+      "agents": [
+        "integration"
+      ],
+      "universe": "cli-cast"
+    },
+    "cli-cast-r4-2026-12-28T06:06:25.117Z": {
+      "created_at": "2026-12-28T06:06:25.117Z",
+      "agents": [
+        "pyboinc"
+      ],
+      "universe": "cli-cast"
+    },
+    "cli-cast-r5-2026-12-28T06:06:25.399Z": {
+      "created_at": "2026-12-28T06:06:25.399Z",
+      "agents": [
+        "tester"
+      ],
+      "universe": "cli-cast"
+    }
+  },
+  "universe_usage_history": [
+    {
+      "universe": "cli-cast",
+      "used_at": "2026-12-28T06:06:07.839Z"
+    },
+    {
+      "universe": "cli-cast",
+      "used_at": "2026-12-28T06:06:08.105Z"
+    },
+    {
+      "universe": "cli-cast",
+      "used_at": "2026-12-28T06:06:25.117Z"
+    },
+    {
+      "universe": "cli-cast",
+      "used_at": "2026-12-28T06:06:25.399Z"
+    }
+  ],
+  "transaction_id": "f3ab2c85-b314-49e3-bbc7-e74d174d6edd",
+  "registry_revision": 5
+}
