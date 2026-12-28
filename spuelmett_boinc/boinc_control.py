@@ -44,6 +44,7 @@ class BoincControl:
         await self.rpc_client.set_run_mode(Mode.AUTO, 0)
 
     async def stop_boinc(self):
+        self.current_soft_stop_state = False
         await self.connect()
         await self.rpc_client.set_run_mode(Mode.NEVER, 0)
 
@@ -60,11 +61,11 @@ class BoincControl:
         await self.rpc_client.set_gpu_mode(Mode.NEVER, 0)
 
     async def update(self):
-        await self.connect()
-
         # Do nothing if it should not stop
         if self.current_soft_stop_state is False:
             return
+
+        await self.connect()
 
         one_task_running = False  # Default
 
@@ -96,7 +97,9 @@ class BoincControl:
 
         # if all task are suspended set run mode to suspend
         if one_task_running is False:
-            await self.rpc_client.set_run_mode(Mode.NEVER, 0)
+            reply = await self.rpc_client.set_run_mode(Mode.NEVER, 0)
+            if reply is True:
+                self.current_soft_stop_state = False
 
     async def resume_all_task(self):
         results = await self.rpc_client.get_results()

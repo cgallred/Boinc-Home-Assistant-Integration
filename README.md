@@ -65,6 +65,7 @@ You start BOINC by calling the service ```spuelmett_boinc.start_boinc_<hostname>
 Sets the run mode of your remote BOINC machine to "never". This will stop any running task immediately (wasting some energy), a.k.a a hard stop.
 
 You stop BOINC by calling the service ```spuelmett_boinc.stop_boinc_<hostname>```.
+Requesting a hard stop immediately cancels any pending soft stop, even if the hard stop fails.
 
 ## Soft stop BOINC
 When different BOINC projects run, they will on a regular basis perform a *checkpoint*. A checkpoint is used to secure the data already computed. When the client is stopped, all compute done after a checkpoint will be lost, having to be re-computed next time BOINC resumes. The frequency of checkpoints varies by project and task. 
@@ -74,6 +75,7 @@ This integration implements a _soft stop_ by waiting until next checkpoint (a si
 You soft stop BOINC by calling the service ```spuelmett_boinc.soft_stop_boinc_<hostname>```.
 
 Once checkpoint has been reached, the run mode of of your remote BOINC machine is set to "never".
+If BOINC does not confirm the mode change, the soft stop remains pending and the integration retries on a later check.
 
 ### Optimizing soft stop
 Since each BOINC project and task differs in how often checkpoints are made, there can be scenarios where you'd like to optimize the soft stop. To do so, you need to understand how the soft stop works in this integration.
