@@ -43,8 +43,8 @@ class BoincCoordinator(DataUpdateCoordinator):
         return self.config_entry.data.get(NAME, "default")
 
     async def _async_update_data(self):
-        results = await self.boinc.get_results()
-        data = {}
+        results, status = await self.boinc.get_results_and_status()
+        data: dict[str, int | float] = dict(status)
         data[RUNNING_TASK_COUNT] = self.boinc.get_running_task_count(results)
         data[TOTAL_TASK_COUNT] = self.boinc.get_total_task_count(results)
         data[AVERAGE_PROGRESS_RATE] = self.boinc.average_progress_rate(results)

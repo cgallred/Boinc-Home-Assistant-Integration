@@ -11,6 +11,7 @@ Features:
 * Hard and soft stop
 * Control the usage of GPU separately (if desired)
 * Sensors for *total tasks*, *running tasks* and *average progress rate*
+* Sensors for the current task run mode and task suspension reason
 * Control multiple BOINC servers (if you have multiple BOINC hosts on your network)
 
 # Installation
@@ -23,6 +24,19 @@ Features:
 1. If the connection was successful you'll get a message about it. If it was unsuccessful, then do some network troubleshooting 
 2. Verify that the integration works. Go to Developer Tools -> Actions -> search for "boinc". Start and stop Boinc to see that BOINC is responding as expected.
 1. Create your automations of choice using the new BOINC control services available in your Home Assistant.
+
+# Task status sensors
+
+Each configured BOINC client has a task run mode sensor and a task suspension
+reason sensor. Both refresh every 60 seconds.
+
+- The task run mode is `always`, `auto` (run based on preferences), or `never`.
+- The task suspension reason describes why BOINC has suspended computation,
+  such as `user_active` (computer in use). A state of `none` means BOINC reports
+  no suspension reason.
+
+For example, `auto` and `user_active` together mean BOINC is following its
+preferences and has suspended computation because the computer is in use.
 
 # Understanding the BOINC control services
 
