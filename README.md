@@ -16,6 +16,8 @@ Features:
 
 # Installation
 
+The minimum tested version is Home Assistant 2026.6.0.
+
 1. Configure Boinc to allow remote control. This typically includes editing ```remote_hosts.cfg``` and ```gui_rpc_auth.cfg``` and restarting BOINC.
 1. Copy the ```/spuelmett_boinc``` folder from this project into your Home Assistant's folder ```config/custom_components```.
 2. Restart Home Assistant
