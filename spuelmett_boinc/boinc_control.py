@@ -2,10 +2,16 @@
 
 from __future__ import annotations
 
+from asyncio import LimitOverrunError, timeout
 from datetime import timedelta
+import logging
+from xml.etree.ElementTree import ParseError
 
+from .const import GPU_MODE, GPU_SUSPEND_REASON, TASK_MODE, TASK_SUSPEND_REASON
 from .pyboinc.pyboinc import init_rpc_client
-from .pyboinc.pyboinc.rpc_client import Mode
+from .pyboinc.pyboinc.rpc_client import Mode, RPCClient
+
+_LOGGER = logging.getLogger(__name__)
 
 
 class BoincControl:
@@ -17,8 +23,12 @@ class BoincControl:
         self.rpc_client = None
 
     async def connect(self):
-        self.rpc_client = await init_rpc_client(self.host, self.password)
-        await self.rpc_client.authorize()
+        self.rpc_client = await self._connect_rpc_client()
+
+    async def _connect_rpc_client(self) -> RPCClient:
+        rpc_client = await init_rpc_client(self.host, self.password)
+        await rpc_client.authorize()
+        return rpc_client
 
     def set_checkpoint_time(self, checkpoint_time):
         self.checkpoint_time = checkpoint_time
@@ -100,12 +110,28 @@ class BoincControl:
             name = result["name"]
             await self.rpc_client.resume_result(project_url, name)
 
-    async def get_results(self):
-        # make sure rpc client is available
-        await self.connect()
+    async def get_results_and_status(self):
+        rpc_client = await self._connect_rpc_client()
+        results = await rpc_client.get_results()
+        try:
+            async with timeout(10):
+                status = await rpc_client.get_cc_status()
+        except (OSError, EOFError, LimitOverrunError, ParseError, ValueError) as err:
+            _LOGGER.warning(
+                "Could not read BOINC client status from %s: %s",
+                self.host,
+                str(err) or type(err).__name__,
+            )
+            return results, {}
 
-        # get results
-        return await self.rpc_client.get_results()
+        codes: dict[str, int] = {}
+        for key in (TASK_MODE, TASK_SUSPEND_REASON, GPU_MODE, GPU_SUSPEND_REASON):
+            code = status.get(key) if isinstance(status, dict) else None
+            if type(code) is int:
+                codes[key] = code
+            else:
+                _LOGGER.warning("Missing or invalid BOINC %s from %s", key, self.host)
+        return results, codes
 
     def get_running_task_count(self, results):
         # if no task are there, results is a string

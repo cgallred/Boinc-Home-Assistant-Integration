@@ -11,6 +11,7 @@ Features:
 * Hard and soft stop
 * Control the usage of GPU separately (if desired)
 * Sensors for *total tasks*, *running tasks* and *average progress rate*
+* Sensors for current task and GPU run modes and suspension reasons
 * Control multiple BOINC servers (if you have multiple BOINC hosts on your network)
 
 # Installation
@@ -23,6 +24,33 @@ Features:
 1. If the connection was successful you'll get a message about it. If it was unsuccessful, then do some network troubleshooting 
 2. Verify that the integration works. Go to Developer Tools -> Actions -> search for "boinc". Start and stop Boinc to see that BOINC is responding as expected.
 1. Create your automations of choice using the new BOINC control services available in your Home Assistant.
+
+# Task status sensors
+
+Each configured BOINC client has a task run mode sensor and a task suspension
+reason sensor. Both refresh every 60 seconds.
+
+- The task run mode is `always`, `auto` (run based on preferences), or `never`.
+- The task suspension reason describes why BOINC has suspended computation,
+  such as `user_active` (computer in use). A state of `none` means BOINC reports
+  no suspension reason.
+
+For example, `auto` and `user_active` together mean BOINC is following its
+preferences and has suspended computation because the computer is in use.
+
+# GPU status sensors
+
+The GPU run mode and GPU suspension reason sensors use the same status reply
+as the task status sensors and refresh every 60 seconds.
+
+- The GPU run mode is BOINC's current GPU mode: `always`, `auto` (run based on
+  preferences), or `never`.
+- The GPU suspension reason is the reason BOINC reports specifically for GPU
+  computation. `none` means BOINC reports no GPU suspension reason.
+
+A general task suspension can still stop GPU work when the GPU mode allows
+it. These sensors report GPU policy and suspension reason; they do not
+indicate whether a GPU task is running.
 
 # Understanding the BOINC control services
 
@@ -58,6 +86,11 @@ If you know the checkpoint interval of your BOINC task, changing this option may
 If you would not like to rely on the automatic check of checkpoints (every 60 seconds), but would like to control when it's done, you can do so by calling the service ```spuelmett_boinc.soft_stop_boinc_<hostname>```.
 
 # Example configurations
+
+Newly registered BOINC sensors use entity IDs such as `sensor.boinc_k2so_total_task`
+by default. Existing sensors keep their entity IDs after updating. If your running
+tasks sensor still uses `sensor.spuelmett_boinc_<hostname>_running_task`, use that
+ID in the switch example below.
 
 ## Automation
 An example automation that starts BOINC if the energy consumption from grid is under -10 watts for 5 minutes. 
@@ -95,8 +128,8 @@ switch:
       boinc:
         friendly_name: "Boinc start/soft stop"
         unique_id: "boinc"
-        value_template: "{{is_state('binary_sensor.<hostname>', 'on') and has_value('sensor.spuelmett_boinc_<hostname>_running_task') and (states('sensor.spuelmett_boinc_<hostname>_running_task')|float)>0 }}"
-        availability_template: "{{is_state('binary_sensor.<hostname>', 'on') and has_value('sensor.spuelmett_boinc_<hostname>_running_task')}}"
+        value_template: "{{is_state('binary_sensor.<hostname>', 'on') and has_value('sensor.boinc_<hostname>_running_task') and (states('sensor.boinc_<hostname>_running_task')|float)>0 }}"
+        availability_template: "{{is_state('binary_sensor.<hostname>', 'on') and has_value('sensor.boinc_<hostname>_running_task')}}"
         turn_on:
           service: spuelmett_boinc.start_boinc_<hostname>
         turn_off:
