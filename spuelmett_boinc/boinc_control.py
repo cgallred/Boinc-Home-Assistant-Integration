@@ -7,7 +7,7 @@ from datetime import timedelta
 import logging
 from xml.etree.ElementTree import ParseError
 
-from .const import TASK_MODE, TASK_SUSPEND_REASON
+from .const import GPU_MODE, GPU_SUSPEND_REASON, TASK_MODE, TASK_SUSPEND_REASON
 from .pyboinc.pyboinc import init_rpc_client
 from .pyboinc.pyboinc.rpc_client import Mode, RPCClient
 
@@ -125,7 +125,7 @@ class BoincControl:
             return results, {}
 
         codes: dict[str, int] = {}
-        for key in (TASK_MODE, TASK_SUSPEND_REASON):
+        for key in (TASK_MODE, TASK_SUSPEND_REASON, GPU_MODE, GPU_SUSPEND_REASON):
             code = status.get(key) if isinstance(status, dict) else None
             if type(code) is int:
                 codes[key] = code

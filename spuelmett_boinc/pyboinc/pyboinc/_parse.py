@@ -140,8 +140,17 @@ TIME_TAG = {
     Tag.NEXT_REQUEST_TIME,
 }
 
+
+def _parse_gpu_mode(text: str):
+    try:
+        return int(text)
+    except ValueError:
+        return text
+
+
 TAG_PARSER = {
     Tag.BODY: lambda x: x.replace("<![CDATA[", "").replace("]]>", "").strip(),
+    Tag.GPU_MODE: _parse_gpu_mode,
     Tag.PROJECT_URL: lambda x: Project(master_url=x)
 }
 INTEGER_TAG_PARSER = int

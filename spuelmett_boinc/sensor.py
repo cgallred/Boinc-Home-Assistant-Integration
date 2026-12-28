@@ -3,6 +3,8 @@ import logging
 
 from .const import (
     AVERAGE_PROGRESS_RATE,
+    GPU_MODE,
+    GPU_SUSPEND_REASON,
     RUNNING_TASK_COUNT,
     TASK_MODE,
     TASK_SUSPEND_REASON,
@@ -76,6 +78,18 @@ SENSORS = (
     RunningTaskEntityDescription(
         key=TASK_SUSPEND_REASON,
         translation_key=TASK_SUSPEND_REASON,
+        options=[*TASK_SUSPEND_REASONS.values(), UNRECOGNIZED],
+        state_by_code=TASK_SUSPEND_REASONS,
+    ),
+    RunningTaskEntityDescription(
+        key=GPU_MODE,
+        translation_key=GPU_MODE,
+        options=[*TASK_MODES.values(), UNRECOGNIZED],
+        state_by_code=TASK_MODES,
+    ),
+    RunningTaskEntityDescription(
+        key=GPU_SUSPEND_REASON,
+        translation_key=GPU_SUSPEND_REASON,
         options=[*TASK_SUSPEND_REASONS.values(), UNRECOGNIZED],
         state_by_code=TASK_SUSPEND_REASONS,
     ),

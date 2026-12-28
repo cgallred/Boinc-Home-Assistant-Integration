@@ -11,7 +11,7 @@ Features:
 * Hard and soft stop
 * Control the usage of GPU separately (if desired)
 * Sensors for *total tasks*, *running tasks* and *average progress rate*
-* Sensors for the current task run mode and task suspension reason
+* Sensors for current task and GPU run modes and suspension reasons
 * Control multiple BOINC servers (if you have multiple BOINC hosts on your network)
 
 # Installation
@@ -37,6 +37,20 @@ reason sensor. Both refresh every 60 seconds.
 
 For example, `auto` and `user_active` together mean BOINC is following its
 preferences and has suspended computation because the computer is in use.
+
+# GPU status sensors
+
+The GPU run mode and GPU suspension reason sensors use the same status reply
+as the task status sensors and refresh every 60 seconds.
+
+- The GPU run mode is BOINC's current GPU mode: `always`, `auto` (run based on
+  preferences), or `never`.
+- The GPU suspension reason is the reason BOINC reports specifically for GPU
+  computation. `none` means BOINC reports no GPU suspension reason.
+
+A general task suspension can still stop GPU work when the GPU mode allows
+it. These sensors report GPU policy and suspension reason; they do not
+indicate whether a GPU task is running.
 
 # Understanding the BOINC control services
 

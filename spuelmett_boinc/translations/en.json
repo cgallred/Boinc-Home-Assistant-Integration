@@ -61,6 +61,38 @@
                     "time_of_day": "Outside allowed hours",
                     "unrecognized": "Unrecognized reason"
                 }
+            },
+            "gpu_mode": {
+                "name": "{client} GPU run mode",
+                "state": {
+                    "always": "Always run",
+                    "auto": "Run based on preferences",
+                    "never": "Never run",
+                    "unrecognized": "Unrecognized mode"
+                }
+            },
+            "gpu_suspend_reason": {
+                "name": "{client} GPU suspension reason",
+                "state": {
+                    "none": "No suspension reason",
+                    "user_active": "Computer in use",
+                    "batteries": "Running on battery",
+                    "user_req": "Suspended by user",
+                    "benchmarks": "Running benchmarks",
+                    "exclusive_app_running": "Exclusive application running",
+                    "battery_charging": "Battery charging",
+                    "cpu_throttle": "CPU throttling",
+                    "initial_delay": "Startup delay",
+                    "os": "Operating system request",
+                    "wifi_state": "Wi-Fi state",
+                    "battery_overheated": "Battery overheated",
+                    "cpu_usage": "CPU usage too high",
+                    "disk_size": "Insufficient disk space",
+                    "network_quota_exceeded": "Network quota exceeded",
+                    "no_recent_input": "No recent user input",
+                    "time_of_day": "Outside allowed hours",
+                    "unrecognized": "Unrecognized reason"
+                }
             }
         }
     }
